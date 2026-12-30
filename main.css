@@ -1258,11 +1258,6 @@ button, a, input, textarea { -webkit-tap-highlight-color: transparent; }
 
 /* Motion and surface system — progressive enhancement, November 2026. */
 /* Independent scroll depth keeps existing hover transforms intact. */
-.home-hero.parallax-active .hero-portrait { translate: 0 var(--portrait-depth, 0px); }
-.home-hero.parallax-active .hero-copy { translate: 0 var(--copy-depth, 0px); }
-.depth-toggle { display: inline-flex; padding: .5rem 0; color: #a7caff; font-size: .78rem; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
-.depth-toggle[hidden] { display: none; }
-.depth-toggle:hover { color: #fff; }
 :root {
   --ease-out: cubic-bezier(.22, 1, .36, 1);
   --motion-fast: 180ms;
@@ -1372,3 +1367,16 @@ body { background-image: radial-gradient(ellipse at 10% 0, #18335b38, transparen
   .cta-button::after { display: none; }
 }
 @media (max-width: 640px) and (prefers-reduced-motion: reduce) { .hero-portrait:hover { transform: none; } }
+
+/* Logotipos de proyectos: imágenes originales, sin deformar. */
+.feature-project-brand { display:flex; align-items:center; gap:1rem; margin-top:1.55rem; min-height:80px; }
+.feature-project-brand .project-brand-mark { width:80px; height:80px; flex:0 0 80px; }
+.project-brand-mark { display:inline-grid; place-items:center; border-radius:14px; background:#0b1524; border:1px solid #30445e; box-shadow:0 8px 20px #0003; overflow:hidden; }
+.project-brand-mark img { width:100%; height:100%; object-fit:contain; padding:8px; }
+.feature-project-brand h3 { flex:1; margin:0; align-items:center; gap:.6rem; font-size:clamp(1.5rem,3.8vw,2rem); }
+.feature-project-brand h3 span { flex-shrink:0; }
+.timeline-content .project-title { display:flex; align-items:center; gap:.85rem; min-height:50px; }
+.timeline-content .project-brand-mark { flex:0 0 48px; width:48px; height:48px; border-radius:11px; }
+.timeline-content .project-brand-mark img { padding:5px; }
+.project-brand-placeholder { display:inline-grid; place-items:center; width:42px; height:42px; flex:0 0 42px; border-radius:10px; background:#192c43; color:#9cc8f7; border:1px solid #2e4561; font-size:1.05rem; }
+@media (max-width:480px) { .feature-project-brand { gap:.7rem; min-height:60px; } .feature-project-brand .project-brand-mark { flex-basis:60px; width:60px; height:60px; } }
