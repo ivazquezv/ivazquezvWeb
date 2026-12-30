@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Automatización con IA: cómo diseñar un flujo que puedas revisar y medir | Iván Vázquez Vidador</title>
+  <meta name="description" content="Un método práctico para elegir qué automatizar con IA, controlar excepciones y medir el ahorro neto, con un ejemplo de clasificación de solicitudes." />
+  <link rel="canonical" href="https://ivanvazquezv.com/src/pages/post/post-automatizacion-ia.html" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Iván Vázquez Vidador" />
+  <meta property="og:title" content="Automatización con IA: cómo diseñar un flujo que puedas revisar y medir" />
+  <meta property="og:description" content="Un método práctico para elegir qué automatizar con IA, controlar excepciones y medir el ahorro neto, con un ejemplo de clasificación de solicitudes." />
+  <meta property="og:url" content="https://ivanvazquezv.com/src/pages/post/post-automatizacion-ia.html" />
+  <meta property="og:image" content="https://ivanvazquezv.com/src/assets/images/ivan-profile.jpg" />
+  <meta property="og:image:alt" content="Iván Vázquez Vidador" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Automatización con IA: cómo diseñar un flujo que puedas revisar y medir" />
+  <meta name="twitter:description" content="Un método práctico para elegir qué automatizar con IA, controlar excepciones y medir el ahorro neto, con un ejemplo de clasificación de solicitudes." />
+  <meta name="twitter:image" content="https://ivanvazquezv.com/src/assets/images/ivan-profile.jpg" />
+    <link rel="stylesheet" href="/main.css" />
+    <link rel="icon" href="/public/favicon.ico" type="image/x-icon" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&family=Roboto:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Automatización con IA: cómo diseñar un flujo que puedas revisar y medir", "description": "Un método práctico para elegir qué automatizar con IA, controlar excepciones y medir el ahorro neto, con un ejemplo de clasificación de solicitudes.", "datePublished": "2026-12-30", "dateModified": "2026-12-30", "author": {"@type": "Person", "name": "Iván Vázquez Vidador", "url": "https://ivanvazquezv.com/about"}, "mainEntityOfPage": "https://ivanvazquezv.com/src/pages/post/post-automatizacion-ia.html", "inLanguage": "es", "image": "https://ivanvazquezv.com/src/assets/images/ivan-profile.jpg"}</script>
+  </head>
+  <body id="top">
+  <a class="skip-link" href="#main-content">Saltar al contenido</a>
+    <header class="navbar">
+      <div class="logo">
+        <div class="logo-wrapper">
+          <img
+            src="/src/assets/images/logo.png"
+            alt="Logotipo Iván Vázquez"
+            class="logo-img"
+          />
+        </div>
+        <span>Iván Vázquez Vidador</span>
+      </div>
+
+      <button class="hamburger" aria-label="Abrir menú" aria-controls="main-navigation" aria-expanded="false">
+        <i class="fas fa-bars"></i>
+      </button>
+
+      <nav class="nav-menu" id="main-navigation" aria-label="Navegación principal">
+        <ul>
+          <li>
+            <a href="/"><i class="fas fa-house"></i> Inicio</a>
+          </li>
+          <li>
+            <a href="/blog.html"><i class="fas fa-pen-nib"></i> Blog</a>
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main-content" class="blog-post">
+      <article class="post-content">
+        <p class="blog-meta"><time datetime="2026-12-30">30 de diciembre de 2026</time> · Iván Vázquez Vidador · IA y automatización</p>
+        <h1>Automatización con IA: cómo diseñar un flujo que puedas revisar y medir</h1>
+        <p>En un equipo de operaciones, clasificar solicitudes puede consumir horas cada semana. El trabajo incluye leer cada mensaje, identificar el asunto, pedir los datos que faltan y asignarlo a la persona adecuada. Es un buen candidato para automatizar con IA porque el lenguaje varía y el resultado se puede revisar antes de actuar.</p>
+        <p>Al desarrollar <a href="/projects.html#wodio">WodIO</a>, he aplicado IA a tareas de desarrollo, pruebas, documentación y coordinación. En este artículo uso un ejemplo ficticio de clasificación de solicitudes para explicar cómo diseñaría una automatización operativa y qué le exigiría antes de ponerla en producción.</p>
+        <div class="article-summary"><strong>Qué conviene automatizar primero.</strong> Empieza por una tarea frecuente con un resultado verificable. Limita lo que puede hacer la IA, define qué casos pasan a revisión y mide cuánto trabajo queda después de incorporarla.</div>
+        <h2>1. Define la tarea y su coste actual</h2>
+        <p>Elige una parte acotada del proceso. En este ejemplo, la tarea consiste en proponer una categoría y el equipo que atenderá la solicitud. Antes de diseñar el flujo, toma una muestra representativa y registra cuántos casos llegan, qué excepciones se repiten y cuántos minutos lleva clasificar y corregir cada solicitud.</p>
+        <p>El tiempo de referencia debe incluir las correcciones y los traspasos. Si la mayoría de los mensajes ya trae un código fiable, una regla puede resolver gran parte del volumen. Reserva la IA para interpretar texto libre, detectar ambigüedad o resumir el contexto.</p>
+        <h2>2. Da a la IA una salida que el sistema pueda comprobar</h2>
+        <p>Para un centro deportivo, las categorías podrían ser <em>reserva</em>, <em>acceso</em>, <em>facturación</em> y <em>otra</em>. Pide una categoría de esa lista, una breve justificación basada en el mensaje y los datos que faltan. Si alguien escribe «no veo mi clase», la propuesta puede señalar que hace falta saber si el problema está en la reserva o en el acceso a la aplicación.</p>
+        <p>El sistema comprueba que la categoría es válida, aplica las reglas de asignación y envía a revisión los casos incompletos. Durante el piloto, la IA genera propuestas y una persona aprueba el destino. Los cambios de cuenta, las devoluciones y las comunicaciones externas conservan sus propios controles y permisos.</p>
+        <h2>3. Decide qué hacer cuando el flujo falla</h2>
+        <ul>
+          <li><strong>Información insuficiente.</strong> La solicitud queda visible en la cola de revisión junto con los datos que faltan.</li>
+          <li><strong>Respuesta inválida o servicio caído.</strong> La solicitud conserva su estado y continúa por el circuito manual. Si el sistema reintenta, usa el identificador de la solicitud para evitar asignaciones duplicadas.</li>
+          <li><strong>Propuesta corregida.</strong> Guarda la categoría propuesta y la final para detectar patrones. Registra la versión del flujo y evita copiar datos personales a los registros de diagnóstico.</li>
+        </ul>
+        <p>Prepara casos de prueba habituales, ambiguos y poco frecuentes. Incluye mensajes con dos asuntos, solicitudes duplicadas y entradas con información incompleta. Revisa cada categoría por separado. Un promedio puede ocultar un mal resultado en facturación aunque la clasificación de reservas funcione bien.</p>
+        <h2>4. Mide el ahorro después de revisar</h2>
+        <p>Imagina 100 solicitudes semanales que requieren 3 minutos cada una en el proceso manual. Durante el piloto, revisar 80 propuestas lleva 1 minuto por solicitud y tramitar las otras 20 lleva 3 minutos cada una. Si el seguimiento y las correcciones añaden 20 minutos, el tiempo pasa de 300 a 160 minutos. El ahorro ilustrativo es de 140 minutos semanales, aproximadamente un 47 %.</p>
+        <p>Acompaña el tiempo neto con tres métricas: propuestas corregidas, solicitudes derivadas a revisión y asignaciones erróneas detectadas después del traspaso. Registra también el coste de ejecución del servicio. Una derivación bien hecha es parte del diseño y conviene medirla por separado de un error.</p>
+        <h2>5. Amplía el alcance por categoría</h2>
+        <p>Empieza con una muestra histórica, sigue con un piloto en el que una persona revise las propuestas y automatiza una asignación concreta cuando la evidencia lo justifique. Define antes qué error toleras en esa categoría, quién controla el indicador y cómo volver a la cola manual si empeora.</p>
+        <p>Si estás valorando un primer piloto, documenta en una página el volumen de la tarea, el tiempo actual, la salida esperada, las excepciones y el criterio de éxito. Esa ficha te permite comparar una regla, una asistencia con IA y una automatización parcial con los mismos datos.</p>
+        <p>Para trabajar la calidad de las métricas que alimentan el piloto, puedes consultar <a href="/src/pages/post/post-analisis-datos-ia.html">Análisis de datos con IA: de la pregunta a una decisión verificable</a>.</p>
+        <div class="post-actions"><a href="/blog.html#ai" class="cta-button">← Volver al blog</a></div>
+      </article>
+    </main>
+  <footer class="footer">
+      <p>&copy; <span data-current-year>2026</span> Iván Vázquez Vidador · <a href="/contact.html">Contacto</a></p>
+    </footer>
+
+    <a
+      href="#top"
+      class="scroll-top"
+      aria-label="Volver arriba"
+      title="Volver al inicio de la página"
+    >
+      <i class="fas fa-arrow-up"></i>
+    </a>
+
+    <script src="/src/scripts/main.js"></script>
+  </body>
+</html>
