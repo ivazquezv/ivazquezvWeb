@@ -2,6 +2,23 @@ const form = document.getElementById("contactForm");
 const status = document.getElementById("form-status");
 const submitButton = form.querySelector('button[type="submit"]');
 const originalLabel = submitButton.innerHTML;
+const captcha = document.getElementById("contact-captcha");
+const captchaSiteKey = captcha.dataset.sitekey.trim();
+let captchaWidget;
+
+if (captchaSiteKey) {
+  window.renderContactCaptcha = () => {
+    captchaWidget = window.grecaptcha.render(captcha, {
+      sitekey: captchaSiteKey,
+      size: captcha.clientWidth < 304 ? "compact" : "normal",
+    });
+  };
+  const script = document.createElement("script");
+  script.src = "https://www.google.com/recaptcha/api.js?onload=renderContactCaptcha&render=explicit&hl=es";
+  script.async = true;
+  document.head.append(script);
+}
+
 const selectedProject = new URLSearchParams(window.location.search).get("project");
 if (selectedProject === "WodIO") {
   form.elements.message.value = "Hola Iván, me gustaría saber más sobre WodIO.\n\n";
@@ -10,6 +27,13 @@ if (selectedProject === "WodIO") {
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
   if (submitButton.disabled || !form.reportValidity()) return;
+  if (captchaSiteKey && (captchaWidget === undefined || !window.grecaptcha.getResponse(captchaWidget))) {
+    status.className = "form-status error";
+    status.textContent = captchaWidget === undefined
+      ? "No se ha podido cargar reCAPTCHA. Recarga la página o contacta conmigo en LinkedIn."
+      : "Completa la verificación de reCAPTCHA antes de enviar el mensaje.";
+    return;
+  }
   status.className = "form-status";
   status.textContent = "Enviando tu mensaje…";
   submitButton.disabled = true;
@@ -31,5 +55,6 @@ form.addEventListener("submit", async (event) => {
     submitButton.disabled = false;
     submitButton.innerHTML = originalLabel;
     form.removeAttribute("aria-busy");
+    if (captchaWidget !== undefined) window.grecaptcha.reset(captchaWidget);
   }
 });
